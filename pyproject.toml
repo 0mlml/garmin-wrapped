@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "garmin-wrapped"
+description = "Make a year in review from your own Garmin Connect data, on your own computer"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+dynamic = ["version"]
+
+[project.scripts]
+garmin-wrapped = "garmin_wrapped_app.cli:main"
+
+[tool.setuptools]
+packages = ["garmin_wrapped_app"]
+
+[tool.setuptools.package-data]
+garmin_wrapped_app = ["web/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "garmin_wrapped_app.__version__" }
