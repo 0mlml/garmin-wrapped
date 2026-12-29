@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garmin Wrapped</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <main id="setup">
+    <h1>How well do you know your year?</h1>
+    <p class="lead">Your watch kept score. Guess first, then see what it saw. Everything runs on this computer, and only talks to Garmin.</p>
+    <section id="cached" hidden>
+      <h2>Cached stories</h2>
+      <p id="no-stories">None yet. Fetch a year below and it will wait here for next time.</p>
+      <ul id="stories"></ul>
+      <button id="compare" disabled>Tick two to compare</button>
+    </section>
+    <form id="form">
+      <ol>
+        <li>
+          <a href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank" rel="noopener noreferrer">Create an API key in Garmin Connect</a>.
+          Thirty days is plenty.
+        </li>
+        <li class="fields">
+          <span id="name-field" hidden><label for="name">Name</label>
+          <input id="name" type="text" maxlength="20" autocomplete="off"></span>
+          <span class="grow"><label for="key">Paste the key here</label>
+          <input id="key" type="password" autocomplete="off" spellcheck="false" required></span>
+          <span><label for="year">Year</label>
+          <select id="year"></select></span>
+        </li>
+      </ol>
+      <div class="row">
+        <button id="go" class="primary">Start the show</button>
+        <button id="demo" type="button">Example year</button>
+        <button id="demo-duel" type="button">Example duel</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+    <p class="small"><span id="cache-hint">Start the app with <code>--cache</code> to keep stories and compare two people. </span>The app never saves your key. Read the code at <a href="https://github.com/0mlml/garmin-wrapped" target="_blank" rel="noopener noreferrer">0mlml/garmin-wrapped</a>.</p>
+  </main>
+
+  <main id="show" hidden>
+    <header>
+      <div id="track" aria-hidden="true"></div>
+      <span id="points"></span>
+      <button id="sound" class="quiet" aria-pressed="false">Sound off</button>
+      <button id="skip" class="quiet">Skip to my cards</button>
+    </header>
+    <section id="panel"></section>
+    <div id="bar" hidden>
+      <p id="verdict" role="status"></p>
+      <button id="next" class="primary">Next</button>
+    </div>
+    <p id="spoken" class="unseen" role="status"></p>
+  </main>
+
+  <main id="gallery" hidden>
+    <nav id="thumbs" aria-label="Cards"></nav>
+    <div class="frame"><canvas id="card" role="img"></canvas></div>
+    <div class="controls">
+      <h2 id="position"></h2>
+      <p id="notice" hidden></p>
+      <label class="check"><input id="include" type="checkbox"> Include when saving all</label>
+      <fieldset>
+        <legend>Shape</legend>
+        <label class="check"><input type="radio" name="shape" value="tall"> Story</label>
+        <label class="check"><input type="radio" name="shape" value="square"> Square</label>
+        <label class="check"><input type="radio" name="shape" value="wide"> Wide</label>
+      </fieldset>
+      <fieldset>
+        <legend>Distances</legend>
+        <label class="check"><input type="radio" name="units" value="metric"> Kilometres</label>
+        <label class="check"><input type="radio" name="units" value="imperial"> Miles</label>
+      </fieldset>
+      <label class="check" id="personal-choice"><input id="personal" type="checkbox"> Show activity name and place</label>
+      <button id="save" class="primary">Save this card</button>
+      <button id="copy">Copy this card</button>
+      <button id="save-all">Save all included</button>
+      <div class="row">
+        <button id="replay" class="quiet">Replay the show</button>
+        <button id="back" class="quiet">Start over</button>
+      </div>
+      <p id="saved" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+</body>
+</html>
