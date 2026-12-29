@@ -8,7 +8,7 @@ const params = new URLSearchParams(location.hash.slice(1));
 const token = params.get("token") || "";
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const HOME = { ground: "#f3c53c", ink: "#2b1a05", accent: "#c8321c" };
-const options = { shape: "tall", units: navigator.language === "en-US" ? "imperial" : "metric", personal: false, results: [] };
+const options = { shape: "tall", units: "metric", personal: false, results: [] };
 const backdrop = new Backdrop($("backdrop"), still);
 const show = new Show(backdrop, still);
 let deck = null, fileName = "", cards = [], current = 0, excluded = new Set();
@@ -231,12 +231,19 @@ frame.addEventListener("pointermove", (event) => {
 });
 frame.addEventListener("pointerleave", () => { $("card").style.transform = ""; });
 
-for (const name of ["shape", "units"]) {
-  for (const input of document.getElementsByName(name)) {
-    input.checked = input.value === options[name];
-    input.addEventListener("change", () => { options[name] = input.value; gallery(); });
-  }
+// Units can be set on the first page or here, so both sets of buttons follow the same option.
+const CHOICES = { shape: "shape", units: "units", "start-units": "units" };
+const choices = Object.entries(CHOICES).flatMap(([name, option]) =>
+  [...document.getElementsByName(name)].map((input) => ({ input, option })));
+const showChoices = () => { for (const { input, option } of choices) input.checked = input.value === options[option]; };
+for (const { input, option } of choices) {
+  input.addEventListener("change", () => {
+    options[option] = input.value;
+    showChoices();
+    if (!$("gallery").hidden) gallery();
+  });
 }
+showChoices();
 $("personal").checked = false;
 $("personal").addEventListener("change", (event) => { options.personal = event.target.checked; gallery(); });
 $("include").addEventListener("change", (event) => {
